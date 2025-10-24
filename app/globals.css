@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+  }
+
+  * {
+    @apply border-gray-900;
+  }
+  
+  body {
+    @apply bg-black text-gray-100;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    /* Full-page background: base + left/right radial glows */
+    background-image:
+      radial-gradient(closest-side, rgba(37,99,235,0.22), rgba(37,99,235,0) 70%),
+      radial-gradient(closest-side, rgba(244,63,94,0.22), rgba(244,63,94,0) 70%),
+      linear-gradient(135deg, rgba(17,24,39,1) 0%, rgba(0,0,0,1) 60%, rgba(17,24,39,1) 100%);
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    background-position: -15vw 10vh, 115vw -5vh, center;
+    background-size: 65vw 65vw, 65vw 65vw, cover;
+    /* Avoid fixed attachment for mobile compatibility */
+    /* background-attachment: fixed, fixed, fixed; */
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #ffa500 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .gradient-text-alt {
+    background: linear-gradient(135deg, #667eea 0%, #f093fb 50%, #f5576c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .logo-blend {
+    background-color: black;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.375rem;
+  }
+}
